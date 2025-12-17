@@ -1,7 +1,7 @@
 <?php get_header(); ?>
 
 <header class="site-header">
-  <h1>Gündem Akışı</h1>
+  <h1><?php echo esc_html(get_bloginfo('name')); ?></h1>
 </header>
 
 <div class="feed" id="feedList">

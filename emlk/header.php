@@ -9,8 +9,11 @@
 <?php if (function_exists('wp_body_open')) { wp_body_open(); } ?>
 
 <?php
-$siteName = get_bloginfo('name');
+$siteName = (string) get_bloginfo('name');
 $siteInitial = function_exists('mb_substr') ? mb_substr($siteName, 0, 1) : substr($siteName, 0, 1);
+$siteWords = preg_split('/\s+/', trim($siteName)) ?: [];
+$brandPrimary = $siteWords[0] ?? $siteName;
+$brandSecondary = implode(' ', array_slice($siteWords, 1));
 $cats = get_categories(['hide_empty' => true, 'number' => 8]);
 ?>
 
@@ -19,7 +22,10 @@ $cats = get_categories(['hide_empty' => true, 'number' => 8]);
   <div class="mobile-nav-header">
     <a href="<?php echo esc_url(home_url('/')); ?>" class="mobile-logo">
       <span class="mobile-logo-box"><?php echo esc_html($siteInitial); ?></span>
-      <?php echo esc_html($siteName); ?>
+      <span class="brand-name">
+        <span class="brand-primary"><?php echo esc_html($brandPrimary); ?></span>
+        <?php if ($brandSecondary): ?><span class="brand-secondary"><?php echo esc_html($brandSecondary); ?></span><?php endif; ?>
+      </span>
     </a>
     <button class="mobile-nav-close" id="mClose" type="button" aria-label="Menüyü kapat">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -38,7 +44,10 @@ $cats = get_categories(['hide_empty' => true, 'number' => 8]);
   </button>
   <a href="<?php echo esc_url(home_url('/')); ?>" class="mobile-logo">
     <span class="mobile-logo-box"><?php echo esc_html($siteInitial); ?></span>
-    <?php echo esc_html($siteName); ?>
+    <span class="brand-name">
+      <span class="brand-primary"><?php echo esc_html($brandPrimary); ?></span>
+      <?php if ($brandSecondary): ?><span class="brand-secondary"><?php echo esc_html($brandSecondary); ?></span><?php endif; ?>
+    </span>
   </a>
   <div style="width:36px" aria-hidden="true"></div>
 </header>
@@ -47,7 +56,10 @@ $cats = get_categories(['hide_empty' => true, 'number' => 8]);
   <aside class="site-sidebar">
     <a href="<?php echo esc_url(home_url('/')); ?>" class="site-logo">
       <span class="site-logo-box"><?php echo esc_html($siteInitial); ?></span>
-      <?php echo esc_html($siteName); ?>
+      <span class="brand-name">
+        <span class="brand-primary"><?php echo esc_html($brandPrimary); ?></span>
+        <?php if ($brandSecondary): ?><span class="brand-secondary"><?php echo esc_html($brandSecondary); ?></span><?php endif; ?>
+      </span>
     </a>
 
     <form role="search" method="get" class="sidebar-search" action="<?php echo esc_url(home_url('/')); ?>">
